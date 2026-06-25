@@ -7,10 +7,11 @@ struct MediaPanelView: View {
     @State private var hoveredTab: PanelTab?
 
     enum PanelTab: String, CaseIterable {
-        case media = "Media", captions = "Captions", music = "Music"
+        case media = "Media", archive = "Archive", captions = "Captions", music = "Music"
         var icon: String {
             switch self {
             case .media: "folder"
+            case .archive: "sparkles"
             case .captions: "captions.bubble"
             case .music: "music.note"
             }
@@ -25,6 +26,7 @@ struct MediaPanelView: View {
             Group {
                 switch panelTab {
                 case .media: MediaTab()
+                case .archive: FrameCueArchiveTab()
                 case .captions: CaptionTab()
                 case .music: MusicTab()
                 }

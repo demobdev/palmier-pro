@@ -48,6 +48,11 @@ final class ModelCatalog {
         guard !didConfigure else { return }
         didConfigure = true
 
+        if FrameCueBrand.useFrameCueBackend {
+            FrameCueFallbackCatalog.load(into: self)
+            return
+        }
+
         guard let client = AccountService.shared.convex else { return }
 
         subscription = client
@@ -106,6 +111,11 @@ final class ModelCatalog {
         self.byId = newById
         self.isLoaded = true
         self.lastError = nil
+    }
+
+    /// Applies fallback catalog entries when FrameCue Archive is active.
+    func applyFrameCueEntries(_ entries: [CatalogEntry]) {
+        apply(entries)
     }
 }
 
