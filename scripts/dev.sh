@@ -13,6 +13,9 @@ done
 
 "$ROOT/scripts/bundle.sh" debug --fast
 
+APP_DISPLAY_NAME="FrameCue Lighttable"
+LEGACY_APP_NAME="PalmierPro"
+
 if ! $stream; then
     open "$ROOT/.build/PalmierPro.app"
     exit 0
@@ -24,7 +27,9 @@ echo >&2
 cleanup() {
     pid=$(pgrep -f "PalmierPro.app/Contents/MacOS/PalmierPro" | head -1 || true)
     if [ -n "$pid" ]; then
-        osascript -e 'quit app "PalmierPro"' 2>/dev/null || kill "$pid" 2>/dev/null || true
+        osascript -e "quit app \"$APP_DISPLAY_NAME\"" 2>/dev/null \
+            || osascript -e "quit app \"$LEGACY_APP_NAME\"" 2>/dev/null \
+            || kill "$pid" 2>/dev/null || true
     fi
 }
 trap cleanup INT TERM EXIT

@@ -10,12 +10,12 @@ enum FrameCueGenerationGate {
         guard !bypassesPalmierAccount else { return }
         guard AccountService.shared.isSignedIn else {
             throw ToolError(
-                "Generation requires signing in to Palmier. Tell the user to sign in, or enable FrameCue Archive in Settings."
+                "Generation requires signing in to Palmier. Tell the user to sign in, or enable \(FrameCueBrand.archiveSuiteName) in Settings."
             )
         }
         guard AccountService.shared.hasCredits else {
             throw ToolError(
-                "Out of credits. Tell the user to add credits or subscribe, or use FrameCue Archive in Settings."
+                "Out of credits. Tell the user to add credits or subscribe, or use \(FrameCueBrand.archiveSuiteName) in Settings."
             )
         }
     }

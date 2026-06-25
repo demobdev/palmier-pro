@@ -44,7 +44,7 @@ struct MusicGenerationSubmission {
             )
             defer { try? FileManager.default.removeItem(at: mp4) }
             onPhase(.uploading)
-            videoURL = try await GenerationBackend.uploadReference(
+            videoURL = try await ActiveGenerationBackend.uploadReference(
                 fileURL: mp4,
                 contentType: "video/mp4"
             )
